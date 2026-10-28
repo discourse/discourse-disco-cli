@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    discourse-disco-cli (0.1.0)
+    discourse-disco-cli (0.2.0)
       colored2 (>= 4.0)
       samovar (>= 2.5)
 
@@ -138,7 +138,7 @@ CHECKSUMS
   colored2 (4.1.0) sha256=ad0dadbc49ecdd8e8859f45d339d63f4101b1941f7ffa5e86cdc46d925a3bb03
   console (1.38.0) sha256=35b82f59130e95e9be6b832d9e539c8b3988fc192e4a8e9a86ab4922f44ad5de
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
-  discourse-disco-cli (0.1.0)
+  discourse-disco-cli (0.2.0)
   erb (6.0.7) sha256=c5ca6dc25b0ef974a44dc8f59fe847577122483b1968a38dec305c60bf91ee92
   fiber-annotation (0.2.0) sha256=7abfadf1d119f508867d4103bf231c0354d019cc39a5738945dec2edadaf6c03
   fiber-local (1.1.0) sha256=c885f94f210fb9b05737de65d511136ea602e00c5105953748aa0f8793489f06
