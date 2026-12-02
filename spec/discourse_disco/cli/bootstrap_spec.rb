@@ -60,7 +60,12 @@ RSpec.describe DiscourseDisco::CLI::Bootstrap do
         requires_rails!
         self.description = "Needs Rails"
 
-        define_method(:call) { log << :rails_command }
+        options { option "-h/--help", "Print out help." }
+
+        define_method(:call) do
+          next print_usage if @options[:help]
+          log << :rails_command
+        end
       end
     end
 
@@ -129,6 +134,22 @@ RSpec.describe DiscourseDisco::CLI::Bootstrap do
     it "boots Rails for a nested command that inherits `requires_rails!`" do
       run(%w[group sub], boot_rails:)
       expect(calls).to eq(%i[boot_rails rails_command])
+    end
+
+    it "doesn't boot Rails for `--help` on a command that requires it" do
+      expect { run(%w[needs-rails --help], boot_rails:) }.to output(
+        a_string_including("needs-rails", "Needs Rails"),
+      ).to_stdout
+      expect(calls).to be_empty
+    end
+
+    it "doesn't boot Rails for `--help` on a nested command that requires it" do
+      expect { run(%w[group sub -h], boot_rails:) }.to output(a_string_including("sub")).to_stdout
+      expect(calls).to be_empty
+    end
+
+    it "shows the help of a command that requires Rails when none is configured" do
+      expect { run(%w[group sub --help]) }.to output(a_string_including("sub")).to_stdout
     end
 
     it "raises a presentable error when a command requires Rails and none is configured" do
