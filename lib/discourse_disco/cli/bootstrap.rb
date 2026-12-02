@@ -27,7 +27,8 @@ module DiscourseDisco
         top = build_top_command_class(description, selected&.name).new(argv, name: program_name)
 
         leaf = deepest_command(top)
-        if leaf.class.respond_to?(:requires_rails?) && leaf.class.requires_rails?
+        if leaf.class.respond_to?(:requires_rails?) && leaf.class.requires_rails? &&
+             !help_requested?(leaf)
           CLI.boot_rails!(command_line(leaf))
         end
 
@@ -60,6 +61,18 @@ module DiscourseDisco
             arg
           end
         end
+      end
+
+      # A command prints its usage for `--help` without using Rails, so booting
+      # Rails for it would only be slow, and without a Discourse install it
+      # would fail instead of showing the help.
+      def self.help_requested?(command)
+        node = command
+        while node
+          return true if node.respond_to?(:options) && node.options&.dig(:help)
+          node = node.parent
+        end
+        false
       end
 
       # Walks the nested `command` chain to the deepest selected sub-command.
